@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Beam Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Beam Calculator — SFD, BMD, Deflection</h2>
+    <form id="beamForm">
+      <label>Beam Type:
+        <select id="beamType" onchange="onBeamTypeChange()">
+          <option value="simply-supported">Simply Supported</option>
+          <option value="cantilever">Cantilever</option>
+          <option value="overhanging">Overhanging</option>
+          <option value="fixed">Fixed Both Ends</option>
+        </select>
+      </label>
+      <label>Load Type:
+        <select id="loadType" onchange="onLoadTypeChange()">
+          <option value="point">Point Load</option>
+          <option value="udl">UDL</option>
+          <option value="vdl">VDL (Triangular)</option>
+        </select>
+      </label>
+      <label>Beam Length (m): <input type="number" id="length" step="0.01" min="0.01" required></label>
+      <div id="pointLoadFields">
+        <label>Load Magnitude (kN): <input type="number" id="pload" step="0.01" min="0" required></label>
+        <label>Load Position (m from left): <input type="number" id="ploadpos" step="0.01" min="0" required></label>
+      </div>
+      <div id="udlFields" style="display:none;">
+        <label>UDL Intensity (kN/m): <input type="number" id="udl" step="0.01" min="0"></label>
+        <label>UDL Start (m from left): <input type="number" id="udlStart" step="0.01" min="0"></label>
+        <label>UDL End (m from left): <input type="number" id="udlEnd" step="0.01" min="0"></label>
+      </div>
+      <div id="vdlFields" style="display:none;">
+        <label>VDL Peak (kN/m): <input type="number" id="vdl" step="0.01" min="0"></label>
+        <label>VDL Start (m from left): <input type="number" id="vdlStart" step="0.01" min="0"></label>
+        <label>VDL End (m from left): <input type="number" id="vdlEnd" step="0.01" min="0"></label>
+      </div>
+      <label>Young’s Modulus E (MPa): <input type="number" id="E" step="1" min="1" value="200000" required></label>
+      <label>Moment of Inertia I (m^4): <input type="number" id="I" step="0.0001" min="0.00001" value="0.0015" required></label>
+      <button type="button" onclick="calculate()">Calculate & Plot</button>
+    </form>
+    <div class="results">
+      <pre id="summary"></pre>
+      <div class="charts">
+        <canvas id="sfdChart"></canvas>
+        <canvas id="bmdChart"></canvas>
+        <canvas id="deflChart"></canvas>
+      </div>
+    </div>
+  </div>
+  
+  <script src="beam.js"></script>
+</body>
+</html>
